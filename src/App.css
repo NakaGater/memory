@@ -1,0 +1,207 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: #1a1a2e;
+  color: #eee;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.app {
+  text-align: center;
+  padding: 2rem;
+}
+
+h1 {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.moves {
+  font-size: 1.2rem;
+  margin-bottom: 1.5rem;
+  color: #aaa;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(4, 90px);
+  gap: 12px;
+  justify-content: center;
+}
+
+/* Card */
+.card {
+  width: 90px;
+  height: 130px;
+  perspective: 600px;
+  cursor: pointer;
+}
+
+.card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.5s;
+  transform-style: preserve-3d;
+}
+
+.card.flipped .card-inner {
+  transform: rotateY(180deg);
+}
+
+.card-front,
+.card-back {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  backface-visibility: hidden;
+  border: 2px solid #ccc;
+}
+
+/* Back face */
+.card-back {
+  background: #fff;
+  padding: 6px;
+}
+
+.back-pattern {
+  width: 100%;
+  height: 100%;
+  border-radius: 4px;
+  background: repeating-linear-gradient(
+    45deg,
+    #2a5db0,
+    #2a5db0 4px,
+    #3468b8 4px,
+    #3468b8 8px
+  );
+  border: 2px solid #1e4a8e;
+}
+
+/* Front face */
+.card-front {
+  background: #fff;
+  transform: rotateY(180deg);
+}
+
+.card-front.red {
+  color: #d32f2f;
+}
+
+.card-front.black {
+  color: #222;
+}
+
+.corner {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1;
+}
+
+.top-left {
+  top: 6px;
+  left: 6px;
+}
+
+.bottom-right {
+  bottom: 6px;
+  right: 6px;
+  transform: rotate(180deg);
+}
+
+.rank {
+  font-size: 1rem;
+  font-weight: bold;
+}
+
+.suit-small {
+  font-size: 0.75rem;
+}
+
+.center-suit {
+  font-size: 2.2rem;
+}
+
+.card.matched .card-front {
+  background: #e8f5e9;
+  border-color: #66bb6a;
+  box-shadow: 0 0 10px rgba(72, 199, 116, 0.4);
+}
+
+.card.matched {
+  cursor: default;
+}
+
+/* Reset button */
+.reset-button {
+  margin-top: 1.5rem;
+  padding: 0.6rem 1.5rem;
+  font-size: 1rem;
+  border: none;
+  border-radius: 8px;
+  background: #667eea;
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.reset-button:hover {
+  background: #5a6fd6;
+}
+
+/* Clear overlay */
+.clear-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+
+.clear-message {
+  background: #16213e;
+  padding: 2.5rem 3rem;
+  border-radius: 16px;
+  text-align: center;
+}
+
+.clear-message h2 {
+  font-size: 2rem;
+  margin-bottom: 0.8rem;
+}
+
+.clear-message p {
+  font-size: 1.2rem;
+  margin-bottom: 1.5rem;
+  color: #ccc;
+}
+
+.clear-message button {
+  padding: 0.7rem 2rem;
+  font-size: 1.1rem;
+  border: none;
+  border-radius: 8px;
+  background: #667eea;
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.clear-message button:hover {
+  background: #5a6fd6;
+}
